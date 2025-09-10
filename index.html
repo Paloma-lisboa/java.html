@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Paleta Simples</title>
+  <style>
+    
+    body { font-family: Arial; text-align: center; margin: 30px; }
+
+    
+    .bloco {
+      display: inline-block; 
+      width: 100px;
+      height: 100px;
+      margin: 5px;
+      color: #fff;
+      font-weight: bold;
+      display: flex; 
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>Gerador de Paleta</h1>
+
+  
+  <div id="paleta"></div>
+
+  
+  <button onclick="gerar()">Gerar</button>
+
+  <script>
+    const paleta = document.getElementById("paleta");
+
+    
+    function corAleatoria() {
+      return "#" + Math.floor(Math.random()*16777215)
+                       .toString(16)  
+                       .padStart(6,"0"); 
+    }
+
+    
+    function gerar() {
+      paleta.innerHTML = ""; 
+      for (let i=0; i<5; i++) {
+        const cor = corAleatoria(); 
+        const div = document.createElement("div");
+        div.style.background = cor; 
+        div.textContent = cor;      
+        paleta.appendChild(div);    
+      }
+    }
+
+   
+    gerar();
+
+    
+    document.body.onkeydown = e => {
+      if (e.code==="Space") gerar();
+    };
+  </script>
+</body>
+</html>
+
